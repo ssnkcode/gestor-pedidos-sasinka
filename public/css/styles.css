@@ -1,0 +1,679 @@
+:root {
+    --primary: #ad2020;
+    --secondary: #232020;
+    --accent: #ff6b35;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+}
+
+/* ===== ESTILOS BASE (MOBILE FIRST) ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: var(--dark);
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 0 8px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Navegación */
+nav {
+    background-color: var(--primary);
+    padding: 10px 0;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-tabs {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 5px;
+    padding: 0 10px;
+}
+
+.nav-tabs li {
+    margin: 0;
+}
+
+.nav-tabs a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    display: block;
+    text-align: center;
+    font-size: 14px;
+}
+
+.nav-tabs a:hover, .nav-tabs a.active {
+    background-color: rgba(255,255,255,0.2);
+}
+
+/* Secciones */
+.section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    display: none;
+    width: 100%;
+}
+
+.section.active {
+    display: block;
+}
+
+h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    font-size: 1.3rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* Formularios */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.optional {
+    color: #6c757d;
+    font-weight: normal;
+    font-size: 0.8em;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px; /* Tamaño mínimo para iOS */
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(173, 32, 32, 0.2);
+}
+
+/* Eliminar flechitas de los inputs number */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #8a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(173, 32, 32, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.btn-success {
+    background-color: var(--success);
+    color: white;
+}
+
+.btn-info {
+    background-color: #bd2130;
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Tablas */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 600px; /* Mínimo para que no se rompa en móvil */
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Materiales */
+.material-category {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    width: 100%;
+}
+
+.material-category h3 {
+    color: var(--secondary);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.material-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-radius: 5px;
+    border-left: 4px solid var(--primary);
+    width: 100%;
+}
+
+.material-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.cantidad-input {
+    width: 100%;
+}
+
+.checkbox-visto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-visto input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkbox-visto span {
+    font-size: 14px;
+    color: var(--dark);
+}
+
+/* Alertas */
+.alert-container {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    width: 100%;
+}
+
+.alert.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.alert.hide {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+/* Precios */
+.precio-actual {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1em;
+}
+
+.precio-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.precio-container input {
+    width: 100%;
+}
+
+/* Controles de fila */
+.controls-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.comentarios-section {
+    width: 100%;
+}
+
+/* WhatsApp */
+.whatsapp-section {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #25D366;
+    margin-top: 20px;
+}
+
+/* Botón generar lista */
+.btn-generar-lista {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px 0 20px 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: block;
+    width: 100%;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/*---------------------------------------------------*/
+/* ===== ESTILOS PARA EL NUEVO MÓDULO WHATSAPP ===== */
+/*---------------------------------------------------*/
+
+.whatsapp-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.info-box {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-left: 4px solid #25D366 !important;
+}
+
+.info-box h4 {
+    color: #25D366;
+    margin-bottom: 10px;
+}
+
+.info-box ul {
+    padding-left: 20px;
+}
+
+.info-box li {
+    margin-bottom: 5px;
+    color: #495057;
+}
+
+/* Responsive para el nuevo módulo */
+@media screen and (max-width: 576px) {
+    .whatsapp-container {
+        padding: 15px;
+        margin: 0 -10px;
+    }
+}
+
+/*------------------------------------------------------*/
+/*===== FIN ESTILOS PARA EL NUEVO MÓDULO WHATSAPP ===== */
+/*------------------------------------------------------*/
+
+/* ===== MEDIA QUERIES PROGRESIVAS ===== */
+
+/* Tabletas pequeñas (≥576px) */
+@media screen and (min-width: 576px) {
+    body {
+        font-size: 15px;
+        padding: 0 15px;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .nav-tabs {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0;
+    }
+    
+    .nav-tabs li {
+        margin: 0 5px;
+    }
+    
+    .nav-tabs a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .section {
+        padding: 20px;
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .btn {
+        width: auto;
+        margin-bottom: 0;
+    }
+    
+    .material-controls {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .cantidad-input {
+        width: 120px;
+    }
+    
+    .alert-container {
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+        max-width: 400px;
+    }
+}
+
+/* Tabletas (≥768px) */
+@media screen and (min-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .logo {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .nav-tabs a {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .material-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .material-controls {
+        width: auto;
+    }
+    
+    .controls-row {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    
+    table {
+        min-width: 700px;
+    }
+    
+    th, td {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+/* Escritorio (≥992px) */
+@media screen and (min-width: 992px) {
+    .container {
+        padding: 25px;
+    }
+    
+    .logo {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .section {
+        padding: 25px;
+    }
+    
+    table {
+        min-width: 800px;
+    }
+    
+    th, td {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+}
+
+/* Escritorio grande (≥1200px) */
+@media screen and (min-width: 1200px) {
+    .form-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    
+    .nav-tabs li {
+        margin: 0 15px;
+    }
+    
+    .nav-tabs a {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+}
+
+/* Ajustes específicos para pantallas muy pequeñas (<360px) */
+@media screen and (max-width: 359px) {
+    body {
+        padding: 0 5px;
+        font-size: 13px;
+    }
+    
+    .container {
+        padding: 10px 5px;
+    }
+    
+    .section {
+        padding: 15px 10px;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+    }
+    
+    input, select, textarea {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    table {
+        min-width: 500px;
+    }
+}

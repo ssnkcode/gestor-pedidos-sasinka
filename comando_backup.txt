@@ -1,0 +1,1 @@
+& "C:\Program Files\PostgreSQL\18\bin\pg_dump.exe" -U postgres -p 5434 sasinka_metales2 > sasinka_metales2_backup.sql

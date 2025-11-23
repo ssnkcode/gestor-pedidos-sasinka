@@ -1,0 +1,10 @@
+1 # npm init -y 
+
+2 # Instalar dependencias principales
+npm install express pg cors
+
+3 # Instalar nodemon para desarrollo (opcional pero recomendado)
+npm install --save-dev nodemon
+
+4 # Crear carpetas necesarias
+mkdir database routes

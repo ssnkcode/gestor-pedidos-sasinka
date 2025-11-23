@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasinka Reciclados - Sistema de Pedidos</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- SCRIPT DE VERIFICACIÓN DE AUTENTICACIÓN -->
+    <script>
+        // Verificación de autenticación al cargar la aplicación
+        const token = localStorage.getItem('authToken');
+        const user = localStorage.getItem('user');
+
+        if (!token || !user) {
+            window.location.href = '/login';
+        }
+
+        // Función para logout
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+        }
+    </script>
+
+    <style>
+        /* Asegurar que las ñ se vean correctamente */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Estilos para caracteres especiales */
+        .special-chars {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        /* Estilos para el header con botón de cerrar sesión */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .header-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-title">
+                <div class="logo">SASINKA RECICLADOS</div>
+                <div class="subtitle">Sistema de Gestión de Pedidos</div>
+            </div>
+            <!-- BOTÓN DE CERRAR SESIÓN AGREGADO AQUÍ -->
+            <button id="btn-cerrar-sesion" class="logout-btn">
+                🚪 Cerrar Sesión
+            </button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <ul class="nav-tabs">
+                <li><a href="#" class="nav-link active" data-target="nuevo-pedido">Nuevo Pedido</a></li>
+                <li><a href="#" class="nav-link" data-target="gestion-precios">Gestión de Precios</a></li>
+                <li><a href="#" class="nav-link" data-target="ver-pedidos">Ver Pedidos</a></li>
+                <li><a href="#" class="nav-link" data-target="inventario">Inventario</a></li>
+                <!-- NUEVO MODULO WHATSAPP -->
+                <li><a href="#" class="nav-link" data-target="whatsapp-precios">Enviar Precios por WhatsApp</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Contenedor para alertas en la esquina inferior derecha -->
+        <div id="alert-container" class="alert-container"></div>
+        
+        <!-- Sección: Nuevo Pedido -->
+        <section id="nuevo-pedido" class="section active">
+            <h2>Nuevo Pedido</h2>
+            
+            <form id="form-pedido">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre-persona">Nombre de la Persona <span class="optional">(opcional)</span></label>
+                        <input type="text" id="nombre-persona" placeholder="Ej: Juan Pérez">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">Teléfono <span class="optional">(opcional)</span></label>
+                        <input type="tel" id="telefono" placeholder="Ej: 351-1234567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha-retiro">Fecha y Hora de Retiro <span class="optional">(opcional)</span></label>
+                        <input type="datetime-local" id="fecha-retiro">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ciudad">Ciudad <span class="optional">(opcional)</span></label>
+                        <input type="text" id="ciudad" placeholder="Ej: Córdoba">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="calle">Calle <span class="optional">(opcional)</span></label>
+                        <input type="text" id="calle" placeholder="Ej: Av. Siempre Viva">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="altura">Altura <span class="optional">(opcional)</span></label>
+                        <input type="text" id="altura" placeholder="Ej: 123">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="observaciones">Observaciones <span class="optional">(opcional)</span></label>
+                    <textarea id="observaciones" rows="3" placeholder="Notas adicionales sobre el pedido..."></textarea>
+                </div>
+                
+                <h3 style="margin-top: 30px; margin-bottom: 15px;">Seleccionar Materiales</h3>
+                
+                <div class="material-category">
+                    <h3>Metales Ferrosos</h3>
+                    <div id="materiales-ferrosos" class="materiales-lista">
+                        <!-- Los materiales ferrosos se cargarán aquí -->
+                    </div>
+                </div>
+                
+                <div class="material-category">
+                    <h3>Metales No Ferrosos (por kg)</h3>
+                    <div id="materiales-no-ferrosos-kg" class="materiales-lista">
+                        <!-- Los materiales no ferrosos por kg se cargarán aquí -->
+                    </div>
+                </div>
+                
+                <div class="material-category">
+                    <h3>Materiales por Unidad</h3>
+                    <div id="materiales-unidad" class="materiales-lista">
+                        <!-- Solo Bochas de Heladeras -->
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary">Crear Pedido</button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Sección: Gestión de Precios -->
+        <section id="gestion-precios" class="section">
+            <h2>Gestión de Precios</h2>
+            <p>Actualiza los precios de los materiales. Los cambios se aplicarán inmediatamente a los nuevos pedidos.</p>
+            
+            <div class="material-category">
+                <h3>Metales Ferrosos</h3>
+                <div id="precios-ferrosos">
+                    <!-- Precios de materiales ferrosos -->
+                </div>
+            </div>
+            
+            <div class="material-category">
+                <h3>Metales No Ferrosos (por kg)</h3>
+                <div id="precios-no-ferrosos-kg">
+                    <!-- Precios de materiales no ferrosos por kg -->
+                </div>
+            </div>
+            
+            <div class="material-category">
+                <h3>Materiales por Unidad</h3>
+                <div id="precios-unidad">
+                    <!-- Solo Bochas de Heladeras -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección: Ver Pedidos -->
+        <section id="ver-pedidos" class="section">
+            <h2>Pedidos Registrados</h2>
+            
+            <div class="table-responsive">
+                <table id="tabla-pedidos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Ubicación</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Realizado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-pedidos">
+                        <!-- Los pedidos se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="export-section">
+                <h3>Exportar Resúmenes</h3>
+                <p>Descarga un archivo con todos los pedidos pendientes para facilitar la gestión.</p>
+                <button id="btn-descargar-resumenes" class="btn btn-info">
+                    📥 Descargar Resúmenes de Pedidos Pendientes
+                </button>
+                <!-- NUEVA SECCIÓN PARA ENVIAR POR WHATSAPP -->
+                <div class="whatsapp-section" style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #ddd;">
+                    <h4>📤 Enviar Resumen por WhatsApp</h4>
+                    <p>Envía un resumen de los pedidos pendientes directamente por WhatsApp.</p>
+                    
+                    <div class="form-group" style="max-width: 300px; margin-bottom: 15px;">
+                        <label for="telefono-whatsapp">Número de WhatsApp</label>
+                        <input type="tel" id="telefono-whatsapp" placeholder="Ej: 5493511234567" 
+                            style="margin-bottom: 10px;">
+                        <small style="color: #666; display: block; margin-top: 5px;">
+                            Formato: código país + número (sin +). Ej: 5493511234567 para Argentina
+                        </small>
+                    </div>
+                    
+                    <button id="btn-enviar-whatsapp" class="btn btn-success">
+                        📤 Enviar Resumen por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- end - Sección: Ver Pedidos -->
+        
+        <!-- Sección: Inventario -->
+        <section id="inventario" class="section">
+            <h2>Inventario Actual</h2>
+            
+            <!-- BOTÓN LISTA_PRECIO -->
+            <button id="generarListaPrecios" class="btn-generar-lista">
+                📋 Generar Lista de Precios (JPG)
+            </button>
+
+            <div class="table-responsive">
+                <table id="tabla-inventario">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Material</th>
+                            <th>Categoría</th>
+                            <th>Unidad</th>
+                            <th>Precio Actual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-inventario">
+                        <!-- El inventario se cargará aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- ✅ NUEVA SECCIÓN MEJORADA: Enviar Precios por WhatsApp -->
+        <section id="whatsapp-precios" class="section">
+            <h2>📤 Enviar Lista de Precios por WhatsApp</h2>
+            <p>Envía la lista específica de precios actualizados directamente por WhatsApp.</p>
+            
+            <div class="whatsapp-container" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group">
+                    <label for="whatsapp-number">Número de WhatsApp de destino</label>
+                    <input type="tel" id="whatsapp-number" placeholder="Ej: 5493511234567" 
+                        style="margin-bottom: 10px; font-size: 16px; padding: 12px;">
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        Formato: código país + número (sin +). Ej: 5493511234567 para Argentina
+                    </small>
+                </div>
+                
+                <div class="info-box" style="background: #f0f8ff; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #25D366;">
+                    <h4 style="margin-top: 0; color: #25D366;">📋 Materiales incluidos:</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd; margin: 10px 0;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px;">
+                            <div>• Aluminio</div>
+                            <div>• Batería</div>
+                            <div>• Batería Moto</div>
+                            <div>• Bocha</div>
+                            <div>• Bronce</div>
+                            <div>• Cartón</div>
+                            <div>• Cobre</div>
+                            <div>• Hierro</div>
+                            <div>• Plomo</div>
+                            <div>• Radiador</div>
+                        </div>
+                    </div>
+                    <ul style="margin-bottom: 0; color: #555;">
+                        <li>✅ <strong>Precios actualizados</strong> al momento del envío</li>
+                        <li>✅ <strong>Solo los materiales esenciales</strong> de tu lista</li>
+                        <li>✅ <strong>Formato organizado</strong> con emojis y categorías</li>
+                        <li>✅ <strong>Se abre automáticamente</strong> en WhatsApp</li>
+                    </ul>
+                </div>
+                
+                <button id="btn-enviar-lista-whatsapp" class="btn btn-success" style="width: 100%; padding: 15px; font-size: 16px; font-weight: bold;">
+                    📤 Enviar Lista de Precios por WhatsApp
+                </button>
+                
+                <div id="whatsapp-status" style="margin-top: 20px; display: none;"></div>
+            </div>
+        </section>
+        
+    </div>
+
+    <!-- Modal para detalles del pedido -->
+    <div id="modal-detalle-pedido" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalles del Pedido</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modal-detalle-contenido" class="pedido-detalle">
+                <!-- El contenido del pedido se cargará aquí -->
+            </div>
+        </div>
+    </div>
+    <script src="js/scripts.js"></script>
+</body>
+</html>
